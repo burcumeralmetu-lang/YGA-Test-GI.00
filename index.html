@@ -1,0 +1,1071 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.01//EN" "http://www.w3.org/TR/html4/strict.dtd">
+<html>
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta http-equiv="Content-Style-Type" content="text/css">
+  <title></title>
+  <meta name="Generator" content="Cocoa HTML Writer">
+  <meta name="CocoaVersion" content="2299.7">
+  <style type="text/css">
+    p.p1 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; -webkit-text-stroke: #000000}
+    p.p2 {margin: 0.0px 0.0px 0.0px 0.0px; font: 12.0px Helvetica; -webkit-text-stroke: #000000; min-height: 14.0px}
+    span.s1 {font-kerning: none}
+    span.s2 {font: 12.0px 'Lucida Grande'; font-kerning: none}
+    span.s3 {font: 12.0px 'Apple Color Emoji'; font-kerning: none}
+  </style>
+</head>
+<body>
+<p class="p1"><span class="s1">import React, { useState, useEffect } from 'react';</span></p>
+<p class="p1"><span class="s1">import { ChevronRight, CheckCircle2, Circle } from 'lucide-react';</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">const YGAInterestTest = () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const [stage, setStage] = useState('welcome'); // welcome, test, ranking, results</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const [currentQuestion, setCurrentQuestion] = useState(0);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const [answers, setAnswers] = useState({});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const [rankingAnswers, setRankingAnswers] = useState({});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const [scores, setScores] = useState({ R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 });</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const forcedChoiceQuestions = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Bir YGA etkinliğinde hangi rolü almak daha çok zevk verir?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Sahne düzenini kurmak ve teknik ekipmanları ayarlamak", type: "R" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Katılımcılarla sohbet edip onları rahat ettirmek", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Etkinlik programını detaylı şekilde planlamak", type: "C" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Boş bir cumartesi günün var. Ne yapmayı tercih edersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Yeni bir araştırma makalesini okumak veya belgesel izlemek", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Arkadaşlarınla bir şeyler organize etmek", type: "E" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Bir hobi projesinde yaratıcı bir şey üretmek", type: "A" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Bir bilim sahasında çocuklar ilgisiz görünüyor. Ne yaparsın?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Deneyi daha görsel ve eğlenceli hale getiririm", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Çocuklarla birebir konuşup ne merak ettiklerini anlamaya çalışırım", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Deneyin bilimsel mantığını farklı şekilde açıklarım", type: "I" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "YGA'da yeni bir proje başlatılacak. Hangi kısmında yer almak istersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Projenin nasıl çalışacağını analiz edip araştırma yapmak", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Projeyi paydaşlara sunmak ve destek toplamak", type: "E" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Proje dosyalarını düzenlemek ve takibi yapmak", type: "C" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Hangi tür görevlerde kendini daha enerjik hissedersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Fiziksel bir şey yapmak (kurulum, düzenleme, taşıma)", type: "R" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "İnsanlarla konuşmak, dinlemek, yardım etmek", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Yaratıcı içerik üretmek (yazı, görsel, video)", type: "A" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Twin bilim setleriyle ilgili bir görev var. Hangisini seçersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Setleri kurmak ve çocuklara nasıl kullanılacağını göstermek", type: "R" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Setlerle yapılabilecek yeni deneyler araştırmak", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Setlerin envanter takibini ve lojistiğini yönetmek", type: "C" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Bir webinar hazırlığı yapılıyor. Hangi görevi tercih edersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Konuşmacıların sunumlarını tasarlamak", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Katılımcı kayıtlarını organize etmek ve hatırlatmalar göndermek", type: "C" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Webinar akışını yönetmek ve ekibi koordine etmek", type: "E" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Hangi durumda daha mutlu olursun?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Karmaşık bir problemi çözdüğünde", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Birine yardım edip onu mutlu ettiğinde", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Orijinal bir fikir üretip hayata geçirdiğinde", type: "A" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "YGA için yurt dışı bir toplantıya gidiyorsun. Neler yaparsın?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Sunumları hazırlamak ve temsil etmek", type: "E" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Toplantı notlarını tutmak ve raporlamak", type: "C" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Oradaki insanlarla tanışmak ve ilişki kurmak", type: "S" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Bilim Seferberliği için yeni bir lokasyon araştırması yapılıyor. Hangisinde yer alırsın?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Verileri analiz edip en uygun yeri bulmak", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Yerel paydaşlarla görüşmeler yapmak", type: "E" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Lojistik planlamayı ve bütçeyi hesaplamak", type: "C" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Bir kampda hangi aktivitede olmak daha zevkli?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Gece ateş başında hikaye anlatmak veya oyun yönetmek", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Yeni katılanlarla tanışıp onlara rehberlik etmek", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Kampın günlük programını organize etmek", type: "C" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Aşağıdaki çalışma ortamlarından hangisinde daha verimli olursun?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Atölyede, makerspace'te, fiziksel şeyler üzerinde çalışırken", type: "R" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "İnsanlarla dolu bir ortamda, sürekli etkileşimde", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Sessiz bir yerde, düşünüp araştırma yaparken", type: "I" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Twin uygulaması için yeni bir özellik geliştiriliyor. Hangi kısmında olmak istersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Kullanıcı deneyimini (UX) tasarlamak", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Teknik altyapıyı kodlamak", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Kullanıcı testleri yapıp feedback toplamak", type: "S" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Zirve hazırlığında hangi görevi tercih edersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Sahne tasarımını ve dekorasyonu yapmak", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Katılımcı deneyimini planlamak ve akışı yönetmek", type: "E" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Kayıtları ve katılımcı listelerini yönetmek", type: "C" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Yeni bir gönüllüyle çalışıyorsun. Nasıl yaklaşırsın?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Ona görevlerini net şekilde açıklarım ve takip ederim", type: "C" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Onunla oturup tanışırım, neye ihtiyacı var dinlerim", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Ona zorlayıcı bir görev verip öğrenmesini izlerim", type: "E" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Hangi başarı seni daha çok tatmin eder?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Bir şeyi baştan sona kendin ürettiğinde", type: "R" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Bir sorunu analiz edip çözüm bulduğunda", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Bir ekibi başarıya taşıdığında", type: "E" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Content ekibi için yeni bir video çekiliyor. Nerede olmak istersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Kamera ve ışık ayarlarını yapmak", type: "R" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Senaryo ve konsept geliştirmek", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Çekimleri organize edip ekibi yönetmek", type: "E" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Global Expansion için bir sunum hazırlanıyor. Hangisini yaparsın?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Verileri araştırıp stratejik analiz yapmak", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Sunumu görsel ve çekici hale getirmek", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Sunumu yapmak ve paydaşları ikna etmek", type: "E" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Bir bilim sahasında teknik bir sorun oluştu. Ne yaparsın?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Sorunu hemen kendim çözmeye çalışırım", type: "R" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Ekiple birlikte beyin fırtınası yaparım", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Problemi sistematik şekilde analiz edip çözüm ararım", type: "I" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "YGA'nın sosyal medya içerikleri için ne yapmak istersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Görseller ve videolar tasarlamak", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Analitikleri takip edip strateji geliştirmek", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Takipçilerle etkileşime geçmek ve community yönetmek", type: "S" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Sustainability projeleri için hangi rolde olmak istersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Çevresel etki analizi yapmak", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Paydaşlarla iş birlikleri kurmak", type: "E" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Projelerin düzenli raporlamasını yapmak", type: "C" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Hangi tür toplantılarda daha aktif ve enerjik olursun?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Beyin fırtınası ve yaratıcı çalışma toplantıları", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Stratejik planlama ve karar alma toplantıları", type: "E" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Detaylı veri analizi ve raporlama toplantıları", type: "I" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Program Development için yeni bir kamp tasarlanıyor. Nerede katkı sağlarsın?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Kampın eğitim içeriğini araştırmak", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Kampın interaktif aktivitelerini tasarlamak", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Kampın lojistiğini ve timeline'ını planlamak", type: "C" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "People &amp; Culture ekibinde hangi görevi tercih edersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Gönüllülerle 1:1 görüşmeler yapıp onları dinlemek", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Engagement anketleri ve veri analizi", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Onboarding süreçlerini sistematize etmek", type: "C" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Bir çocuk sahada 'Ben bunu yapamam' diyor. Ne yaparsın?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Ona adım adım gösteririm, beraber yaparız", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Onu farklı bir yaklaşım denemeye teşvik ederim", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Ona neden yapabileceğini mantıksal olarak açıklarım", type: "I" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "GSC (Global Sustainability Challenge) için ne yapmak istersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Katılımcı ekiplere mentoring yapmak", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Yarışmanın organizasyonunu ve jüri sürecini yönetmek", type: "E" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Projlerin teknik kalitesini değerlendirmek", type: "I" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Satış ekibinde hangi rolü tercih edersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Potansiyel müşterilerle görüşmeler yapmak", type: "E" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Satış verilerini analiz edip strateji geliştirmek", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "CRM sistemini düzenlemek ve takip yapmak", type: "C" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Twin AI Companion için hangi kısımda çalışmak istersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Algoritma ve makine öğrenmesi geliştirmek", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Kullanıcı arayüzünü tasarlamak", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Kullanıcı testleri yapıp feedback toplamak", type: "S" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Bir proje başarısız oldu. Nasıl tepki verirsin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Neyin yanlış gittiğini analiz ederim", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Ekibin moralini yüksek tutmaya çalışırım", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Hemen yeni bir plan yapar, harekete geçerim", type: "E" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Technology ekibinde hangi rolü tercih edersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Backend development ve database yönetimi", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Frontend development ve görsel tasarım", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Bug fixing ve sistem bakımı", type: "R" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Ruanda Eğitim Bakanlığı ile görüşme var. Hazırlıkta nasıl katkı sağlarsın?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Sunum materyallerini hazırlamak", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Görüşmeyi yönetmek ve müzakere etmek", type: "E" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Arka planda veri ve raporlar hazırlamak", type: "I" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Spokes bisiklet projesi için hangi görevi tercih edersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Rota planlaması ve lojistik", type: "C" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Yol boyunca çocuklarla etkileşim", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Projenin hikayesini anlatmak ve belgelemek", type: "A" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Gönüllendirin (Marketing) ekibinde ne yapmak istersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Kampanya stratejileri geliştirmek", type: "E" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Yaratıcı içerikler üretmek", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Kampanya metriklerini takip etmek", type: "C" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Bir çocuk bir deneyde beklenmedik bir sonuç buldu. Ne yaparsın?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "'Vay! Bunu neden oldu acaba? Araştıralım!' derim", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "'Harika bir keşif yaptın!' diyerek onu kutlarım", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "'Farklı bir şey deneyelim belki daha ilginç olur' derim", type: "A" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Twin Digital Library için hangi kısımda çalışmak istersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "İçerik kataloglaması ve organizasyonu", type: "C" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Yeni eğitim materyalleri geliştirmek", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Kullanıcı engagement stratejileri", type: "E" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Bilim Seferberliği'nin etkisini nasıl ölçmek istersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Veri toplama ve istatistiksel analiz", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Çocuklarla röportajlar yapma", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Raporlama ve görselleştirme", type: "A" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Yeni bir gönüllü kampa geldi ve kaybolmuş görünüyor. Ne yaparsın?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Ona yaklaşır, kendimi tanıtır, yardım teklif ederim", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Ona kampın haritasını ve programını detaylı açıklarım", type: "C" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Onu gruba dahil eder, tanışmasını sağlarım", type: "E" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Product ekibinde hangi görevi tercih edersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Kullanıcı ihtiyaçlarını araştırmak", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Product roadmap ve prioritization", type: "E" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Feature testleri ve QA", type: "C" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Hangi tür görevlerde zaman nasıl geçtiğini anlamazsın?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Bir şeyleri tamir ederken veya monte ederken", type: "R" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Araştırma yaparken veya veri analiz ederken", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Yaratıcı çalışırken (yazarken, tasarlarken)", type: "A" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Program Development'ta hangi kısma odaklanırsın?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Gönüllü deneyimini iyileştirmek", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Program etkisini ölçümlemek", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Süreçleri optimize etmek", type: "C" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Bir toplantıda hangi rol sana daha doğal gelir?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Not alan, görevleri takip eden", type: "C" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Yaratıcı fikirler öneren", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Toplantıyı yöneten, kararları organize eden", type: "E" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Content üretimi için hangi formatı tercih edersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Yazılı içerik (blog, makale)", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Video içerik (çekim, kurgu)", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "İnfografik ve data visualization", type: "A" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Global Expansion için yeni bir ülke araştırması yapılıyor. Nasıl katkı sağlarsın?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Ülkenin eğitim sistemini analiz etmek", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Yerel ortaklarla networking yapmak", type: "E" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Feasibility raporunu hazırlamak", type: "C" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Bir çocuğun ailesi sahaya geldi ve YGA'yı merak ediyor. Ne yaparsın?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Onlarla sıcak bir şekilde sohbet eder, YGA'yı anlatırım", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Onlara YGA'nın etki raporlarını ve verilerini gösteririm", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Onları bir bilim deneyi yapmaya davet ederim", type: "R" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Technology stack kararı alınıyor. Hangi yaklaşımı tercih edersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "En yeni teknolojileri araştırıp denerim", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Ekiple konuşur, ihtiyaçları dinlerim", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Mevcut sistemlerle uyumlu, stabil olanı seçerim", type: "C" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Sustainability projelerinde hangi kısım seni daha çok heyecanlandırır?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Carbon footprint hesaplama ve analiz", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Yeşil kampanyalar tasarlama", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Paydaşlarla sürdürülebilirlik anlaşmaları yapmak", type: "E" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "People &amp; Culture için yeni bir initiative başlatılıyor. Hangisini tercih edersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Mentoring programı tasarlamak", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Gönüllü gelişim framework'ü oluşturmak", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Team building aktiviteleri organize etmek", type: "E" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Bilim Seferberliği için yeni bir deney seti geliştiriliyor. Nerede olmak istersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Deneyin bilimsel içeriğini tasarlamak", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Fiziksel materyalleri kurmak ve test etmek", type: "R" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Deneyin anlaşılır şekilde çocuklara anlatılmasını sağlamak", type: "S" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "GSC için sponsorluk görüşmeleri yapılıyor. Hangi rolü tercih edersin?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Sponsorluk paketlerini hazırlamak", type: "C" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Sponsorlarla görüşmeler yapmak", type: "E" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Sponsorluk etkisini ölçümlemek", type: "I" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Hangi tür çalışma seni daha çok motive eder?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Uzun vadeli, stratejik projeler", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Hızlı, dinamik, kısa döngülü işler", type: "R" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Düzenli, öngörülebilir, sistemli işler", type: "C" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Satış ekibi için yeni bir pitch hazırlanıyor. Nasıl katkı sağlarsın?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Pitch storyline ve messaging", type: "E" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Müşteri segmentasyonu ve analiz", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Pitch deck tasarımı", type: "A" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Twin AI Companion'da bir bug var. Nasıl yaklaşırsın?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Hemen kodu inceleyip düzeltmeye çalışırım", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Bug'ın kullanıcıları nasıl etkilediğini anlarım", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Bug tracking sistemine kaydeder, prioritize ederim", type: "C" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Gönüllendirin kampanyası için yeni bir strateji gerekiyor. Ne yaparsın?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Geçmiş verileri analiz edip insight çıkarırım", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Yaratıcı bir kampanya konsepti tasarlarım", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Kampanyayı adım adım planlarım", type: "C" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Bir projede ekip içinde fikir ayrılığı var. Ne yaparsın?",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Herkesin görüşünü dinler, ortak zemini ararım", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Verilere bakar, en mantıklı çözümü bulurum", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Karar alır, ekibi yönlendiririm", type: "E" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const rankingQuestions = [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Bir YGA projesi için aşağıdaki görevleri sırala (1=En çok keyif alırım, 4=En az keyif alırım):",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Projenin teknik altyapısını kurmak", type: "R" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Projenin etkisini araştırmak ve analiz etmek", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Proje için yaratıcı içerikler üretmek", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Proje ekibini yönetmek ve koordine etmek", type: "E" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Bir bilim sahasında aşağıdaki aktiviteleri sırala:",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Setleri kurmak ve teknik hazırlıkları yapmak", type: "R" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Çocuklarla birebir ilgilenmek ve yardım etmek", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Sahanın organizasyonunu ve lojistiğini yönetmek", type: "C" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Deneylerin bilimsel içeriğini geliştirmek", type: "I" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Bir kampanya için aşağıdaki görevleri sırala:",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Kampanya görsellerini ve videolarını tasarlamak", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Kampanyayı sosyal medyada yürütmek ve yönetmek", type: "E" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Kampanya metriklerini takip etmek ve raporlamak", type: "C" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Hedef kitle analizi ve strateji geliştirmek", type: "I" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Twin için yeni bir özellik geliştiriliyor. Aşağıdaki rolleri sırala:",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Kod yazmak ve backend geliştirmek", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Kullanıcı arayüzünü tasarlamak", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Kullanıcılarla test yapıp feedback almak", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Özelliği düzenli olarak test edip bug çıkarmak", type: "C" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Bir toplantıda aşağıdaki rolleri sırala:",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Yaratıcı fikirler üretmek ve brainstorming yönetmek", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Toplantıyı yönetmek ve kararları netleştirmek", type: "E" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Toplantı notlarını tutmak ve görevleri dağıtmak", type: "C" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Veri ve analiz sunmak", type: "I" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Global Expansion için aşağıdaki görevleri sırala:",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Yeni ülkelerin pazar araştırmasını yapmak", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Uluslararası ortaklarla görüşmeler yapmak", type: "E" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Expansion dokümanlarını ve planlarını hazırlamak", type: "C" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Expansion hikayesini anlatmak için içerik üretmek", type: "A" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "People &amp; Culture için aşağıdaki aktiviteleri sırala:",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Gönüllülerle 1:1 görüşmeler yapıp onları dinlemek", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Gönüllü memnuniyet anketleri ve analiz", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Onboarding süreçlerini dokümante etmek", type: "C" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Team building aktiviteleri tasarlamak", type: "A" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Sustainability projesinde aşağıdaki rolleri sırala:",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Çevresel etki ölçümlemesi ve raporlama", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Sürdürülebilirlik kampanyaları tasarlamak", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Sustainability paydaşlarıyla iş birliği kurmak", type: "E" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Sustainability metriklerini düzenli takip etmek", type: "C" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Content üretimi için aşağıdaki formatları sırala:",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Yazılı içerik (blog, makale)", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Video çekimi ve kurgusu", type: "A" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Sosyal medya community management", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "İçerik takvimleri ve planlama", type: "C" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "GSC için aşağıdaki görevleri sırala:",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Katılımcı ekiplere mentoring yapmak", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Yarışma süreçlerini organize etmek", type: "C" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Projelerin teknik kalitesini değerlendirmek", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Yarışmayı tanıtmak ve sponsorlarla görüşmek", type: "E" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Satış sürecinde aşağıdaki rolleri sırala:",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Müşterilerle görüşmeler ve ikna", type: "E" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Satış verilerini analiz etmek", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "CRM sistemini yönetmek ve takip", type: "C" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Satış materyallerini tasarlamak", type: "A" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>},</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>{</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>q: "Bir krizde (örn: son dakika değişiklikleri) aşağıdaki yaklaşımları sırala:",</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>options: [</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Hızlıca pratik çözüm bulup uygulamak", type: "R" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Durumu analiz edip en iyi çözümü bulmak", type: "I" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Ekibin moralini yüksek tutmak", type: "S" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>{ text: "Krizi fırsata çevirmek için yaratıcı düşünmek", type: "A" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>]</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>];</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const handleAnswer = (type) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const newAnswers = { ...answers, [currentQuestion]: type };</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>setAnswers(newAnswers);</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>if (currentQuestion &lt; forcedChoiceQuestions.length - 1) {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>setTimeout(() =&gt; setCurrentQuestion(currentQuestion + 1), 200);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>} else {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>setTimeout(() =&gt; setStage('ranking'), 200);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const handleRanking = (questionIndex, optionIndex, rank) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>setRankingAnswers(prev =&gt; ({</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>...prev,</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>[questionIndex]: {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>...prev[questionIndex],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>[optionIndex]: rank</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>}));</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const calculateResults = () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const newScores = { R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 };</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Forced choice scoring</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>Object.values(answers).forEach(type =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>newScores[type] += 1;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>// Ranking scoring</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>Object.entries(rankingAnswers).forEach(([qIndex, rankings]) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const question = rankingQuestions[parseInt(qIndex)];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>Object.entries(rankings).forEach(([optIndex, rank]) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const option = question.options[parseInt(optIndex)];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>const points = 5 - parseInt(rank); // 1st=4pts, 2nd=3pts, 3rd=2pts, 4th=1pt</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>newScores[option.type] += points;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>setScores(newScores);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>setStage('results');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const getTopTypes = () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const sorted = Object.entries(scores).sort((a, b) =&gt; b[1] - a[1]);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>return sorted.slice(0, 3);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const getTypeInfo = (type) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const info = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>R: { name: "Realistic", desc: "Pratik, elle yapma, teknik" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>I: { name: "Investigative", desc: "Analitik, araştırmacı, meraklı" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>A: { name: "Artistic", desc: "Yaratıcı, özgün, ifade odaklı" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>S: { name: "Social", desc: "İnsancıl, yardımsever, empatik" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>E: { name: "Enterprising", desc: "Girişimci, lider, ikna edici" },</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>C: { name: "Conventional", desc: "Organize, sistemli, detaycı" }</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>};</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>return info[type];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const getRoleRecommendations = () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const topTypes = getTopTypes();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const primary = topTypes[0][0];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const secondary = topTypes[1][0];</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const roleMap = {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'SI': ['Bilim Seferberliği', 'Program Development', 'People &amp; Culture'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'IS': ['Bilim Seferberliği', 'Program Development', 'Product'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'IA': ['Product', 'Technology', 'Content'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'AI': ['Product', 'Content', 'Technology'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'EA': ['Gönüllendirin (Marketing)', 'Global Expansion', 'Content'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'AE': ['Gönüllendirin (Marketing)', 'Content', 'Global Expansion'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'ES': ['People &amp; Culture', 'Global Expansion', 'GSC'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'SE': ['People &amp; Culture', 'Bilim Seferberliği', 'GSC'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'EI': ['Global Expansion', 'Satış', 'GSC'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'IE': ['Product', 'Global Expansion', 'Sustainability'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'IC': ['Technology', 'Product', 'Sustainability'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'CI': ['Technology', 'Product', 'Program Development'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'SC': ['People &amp; Culture', 'Bilim Seferberliği', 'Program Development'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'CS': ['People &amp; Culture', 'Program Development', 'Content'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'EC': ['Global Expansion', 'Satış', 'GSC'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'CE': ['Product', 'Program Development', 'Technology'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'RI': ['Technology', 'Bilim Seferberliği', 'Product'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'IR': ['Technology', 'Product', 'Sustainability'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'RA': ['Content', 'Technology', 'Bilim Seferberliği'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'AR': ['Content', 'Product', 'Technology'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'RS': ['Bilim Seferberliği', 'Technology', 'Program Development'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'SR': ['Bilim Seferberliği', 'People &amp; Culture', 'Program Development'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'RC': ['Technology', 'Product', 'Bilim Seferberliği'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'CR': ['Technology', 'Product', 'Program Development'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'RE': ['Satış', 'Global Expansion', 'Technology'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'ER': ['Global Expansion', 'Satış', 'GSC'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'AS': ['Content', 'People &amp; Culture', 'Gönüllendirin'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'SA': ['People &amp; Culture', 'Content', 'Bilim Seferberliği'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'AC': ['Content', 'Product', 'Gönüllendirin'],</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>'CA': ['Content', 'Product', 'Technology']</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>};</span></p>
+<p class="p2"><span class="s1"><span class="Apple-converted-space">    </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>return roleMap[primary + secondary] || ['Product', 'Program Development', 'Content'];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const progress = stage === 'test'<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>? (currentQuestion / forcedChoiceQuestions.length) * 100<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>: stage === 'ranking'<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>? 100</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>: 0;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>const allRankingsComplete = () =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>return rankingQuestions.every((_, qIndex) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const rankings = rankingAnswers[qIndex];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>if (!rankings) return false;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>const values = Object.values(rankings);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>return values.length === 4 &amp;&amp; new Set(values).size === 4 &amp;&amp;<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">             </span>values.every(v =&gt; v &gt;= 1 &amp;&amp; v &lt;= 4);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (stage === 'welcome') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>return (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center p-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="max-w-2xl w-full bg-white rounded-3xl shadow-2xl p-12"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="text-center mb-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="w-20 h-20 bg-gradient-to-br from-blue-500 to-purple-600 rounded-full mx-auto mb-6 flex items-center justify-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;span className="text-white text-3xl font-bold"&gt;YGA&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h1 className="text-4xl font-bold text-gray-900 mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>Gönüllü İlgi Alanları Testi</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p className="text-xl text-gray-600 mb-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>YGA'da hangi rollerde en çok keyif alacağını keşfet</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-8 mb-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h2 className="text-lg font-semibold text-gray-900 mb-4"&gt;Önemli:&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;ul className="space-y-3 text-gray-700"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;li className="flex items-start"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;CheckCircle2 className="w-5 h-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span&gt;Neyi iyi yaptığını değil, neyi yapmaktan zevk aldığını düşün&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;li className="flex items-start"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;CheckCircle2 className="w-5 h-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span&gt;Başkalarının senden ne beklediğini değil, sen ne istediğini işaretle&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;li className="flex items-start"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;CheckCircle2 className="w-5 h-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span&gt;'Doğru' cevap yok, sadece senin cevabın var&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;li className="flex items-start"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;CheckCircle2 className="w-5 h-5 text-blue-600 mr-3 mt-0.5 flex-shrink-0" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span&gt;İlk içgüdünü takip et, çok düşünme&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/ul&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="flex items-center justify-between text-sm text-gray-600 mb-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="flex items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="w-10 h-10 rounded-full bg-blue-100 flex items-center justify-center mr-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span className="text-blue-600 font-semibold"&gt;66&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;span&gt;Soru&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="flex items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="w-10 h-10 rounded-full bg-purple-100 flex items-center justify-center mr-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;span className="text-purple-600 font-semibold"&gt;15&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;span&gt;Dakika&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>onClick={() =&gt; setStage('test')}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>className="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white text-lg font-semibold py-4 rounded-2xl hover:from-blue-700 hover:to-purple-700 transition-all duration-200 shadow-lg hover:shadow-xl flex items-center justify-center group"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>Teste Başla</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;ChevronRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (stage === 'test') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const question = forcedChoiceQuestions[currentQuestion];</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>return (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 flex items-center justify-center p-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="max-w-3xl w-full"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="mb-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="flex items-center justify-between mb-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;span className="text-sm font-medium text-gray-600"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>Soru {currentQuestion + 1} / {forcedChoiceQuestions.length}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;span className="text-sm font-medium text-blue-600"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>Bölüm 1: Seçim Soruları</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>className="h-full bg-gradient-to-r from-blue-600 to-purple-600 transition-all duration-300"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>style={{ width: `${progress}%` }}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="bg-white rounded-3xl shadow-2xl p-8 md:p-12"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-8 leading-relaxed"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>{question.q}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/h2&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="space-y-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>{question.options.map((option, idx) =&gt; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;button</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>key={idx}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>onClick={() =&gt; handleAnswer(option.type)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>className={`w-full text-left p-6 rounded-2xl border-2 transition-all duration-200 hover:border-blue-500 hover:shadow-lg group ${</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>answers[currentQuestion] === option.type</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>? 'border-blue-600 bg-blue-50 shadow-md'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>: 'border-gray-200 bg-white hover:bg-gray-50'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>}`}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="flex items-start"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className={`w-6 h-6 rounded-full border-2 flex items-center justify-center mr-4 mt-0.5 flex-shrink-0 transition-colors ${</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>answers[currentQuestion] === option.type</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>? 'border-blue-600 bg-blue-600'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>: 'border-gray-300 group-hover:border-blue-500'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>}`}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>{answers[currentQuestion] === option.type &amp;&amp; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div className="w-2 h-2 bg-white rounded-full" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;span className="text-lg text-gray-800 leading-relaxed"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>{option.text}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>))}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{currentQuestion &gt; 0 &amp;&amp; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;button</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>onClick={() =&gt; setCurrentQuestion(currentQuestion - 1)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>className="mt-8 text-gray-600 hover:text-gray-900 font-medium transition-colors"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s2">←</span><span class="s1"> Önceki Soru</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (stage === 'ranking') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>return (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 p-4 py-12"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="max-w-4xl mx-auto"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="mb-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="flex items-center justify-between mb-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;span className="text-sm font-medium text-gray-600"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>Bölüm 2: Sıralama Soruları</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;span className="text-sm font-medium text-purple-600"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>Son Aşama</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="w-full h-2 bg-gray-200 rounded-full overflow-hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="h-full bg-gradient-to-r from-purple-600 to-pink-600 w-full" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="bg-white rounded-3xl shadow-2xl p-8 md:p-12 mb-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;h2 className="text-2xl md:text-3xl font-bold text-gray-900 mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>Son Aşama: Aktiviteleri Sırala</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;p className="text-gray-600 mb-8 text-lg"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>Her soruda aktiviteleri &lt;span className="font-semibold text-purple-600"&gt;1-4 arası sırala&lt;/span&gt;.<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>(1=En çok keyif alırım, 4=En az keyif alırım)</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/p&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="space-y-12"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>{rankingQuestions.map((question, qIdx) =&gt; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div key={qIdx} className="border-b border-gray-200 pb-8 last:border-b-0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;h3 className="text-lg font-semibold text-gray-900 mb-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{qIdx + 1}. {question.q}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div className="space-y-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>{question.options.map((option, optIdx) =&gt; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;div key={optIdx} className="bg-gray-50 rounded-xl p-5"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div className="flex items-center justify-between"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;span className="text-gray-800 flex-1 pr-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>{option.text}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;div className="flex gap-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>{[1, 2, 3, 4].map(rank =&gt; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                              </span>&lt;button</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>key={rank}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>onClick={() =&gt; handleRanking(qIdx, optIdx, rank)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>className={`w-12 h-12 rounded-xl font-semibold transition-all duration-200 ${</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                  </span>rankingAnswers[qIdx]?.[optIdx] === rank</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>? 'bg-gradient-to-br from-purple-600 to-pink-600 text-white shadow-lg scale-110'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                    </span>: 'bg-white text-gray-600 border-2 border-gray-300 hover:border-purple-500 hover:text-purple-600'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>}`}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                              </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                                </span>{rank}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                              </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>))}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>))}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>))}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>onClick={calculateResults}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>disabled={!allRankingsComplete()}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>className={`w-full text-lg font-semibold py-5 rounded-2xl transition-all duration-200 shadow-lg flex items-center justify-center group ${</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>allRankingsComplete()</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>? 'bg-gradient-to-r from-purple-600 to-pink-600 text-white hover:from-purple-700 hover:to-pink-700 hover:shadow-xl'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>: 'bg-gray-300 text-gray-500 cursor-not-allowed'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}`}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>{allRankingsComplete() ? (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>Sonuçları Gör</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;ChevronRight className="ml-2 w-5 h-5 group-hover:translate-x-1 transition-transform" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>) : (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>'Lütfen tüm soruları tamamla'</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>)}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>if (stage === 'results') {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const topTypes = getTopTypes();</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const maxScore = 102;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>const roles = getRoleRecommendations();</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>return (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100 p-4 py-12"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;div className="max-w-4xl mx-auto"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;div className="bg-white rounded-3xl shadow-2xl p-8 md:p-12 mb-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="text-center mb-12"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="w-24 h-24 bg-gradient-to-br from-green-500 to-emerald-600 rounded-full mx-auto mb-6 flex items-center justify-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;CheckCircle2 className="w-12 h-12 text-white" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;h1 className="text-4xl font-bold text-gray-900 mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>Sonuçların Hazır!</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/h1&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;p className="text-xl text-gray-600"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>İşte senin YGA ilgi alanı profilin</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="mb-12"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;h2 className="text-2xl font-bold text-gray-900 mb-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s3">📊</span><span class="s1"> RIASEC Profil Skorların</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="space-y-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>{Object.entries(scores).map(([type, score]) =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>const info = getTypeInfo(type);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>const percentage = Math.round((score / maxScore) * 100);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>return (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div key={type}&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;div className="flex items-center justify-between mb-2"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;span className="font-semibold text-gray-900 text-lg"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>{type} - {info.name}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;span className="text-gray-600 text-sm ml-3"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                            </span>{info.desc}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;span className="font-bold text-2xl text-gray-900"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>{percentage}%</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;div className="w-full h-4 bg-gray-200 rounded-full overflow-hidden"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;div<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>className="h-full bg-gradient-to-r from-blue-600 to-purple-600 transition-all duration-1000"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>style={{ width: `${percentage}%` }}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>/&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>})}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="bg-gradient-to-br from-blue-50 to-purple-50 rounded-2xl p-8 mb-12"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;h2 className="text-2xl font-bold text-gray-900 mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s3">🎯</span><span class="s1"> Senin Profil Tipin</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="text-center mb-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;div className="inline-block bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-2xl text-3xl font-bold mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>{topTypes[0][0]}-{topTypes[1][0]}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;p className="text-xl text-gray-700 font-medium"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>{getTypeInfo(topTypes[0][0]).name} - {getTypeInfo(topTypes[1][0]).name}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="grid md:grid-cols-3 gap-4 mt-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>{topTypes.map(([type, score], idx) =&gt; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div key={type} className="bg-white rounded-xl p-4 text-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="text-sm text-gray-600 mb-1"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>{idx === 0 ? '</span><span class="s3">🥇</span><span class="s1"> En Yüksek' : idx === 1 ? '</span><span class="s3">🥈</span><span class="s1"> İkinci' : '</span><span class="s3">🥉</span><span class="s1"> Üçüncü'}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="text-2xl font-bold text-gray-900"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>{type}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="text-sm text-gray-600"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>{Math.round((score / maxScore) * 100)}%</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>))}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="mb-12"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;h2 className="text-2xl font-bold text-gray-900 mb-6"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s3">⭐</span><span class="s1"> Senin İçin En Uygun YGA Rolleri</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;div className="space-y-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>{roles.map((role, idx) =&gt; (</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;div<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>key={idx}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>className="bg-gradient-to-r from-white to-gray-50 border-2 border-gray-200 rounded-2xl p-6 hover:border-blue-500 hover:shadow-lg transition-all duration-200"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;div className="flex items-center"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;div className="w-12 h-12 bg-gradient-to-br from-blue-600 to-purple-600 rounded-full flex items-center justify-center text-white font-bold text-xl mr-4 flex-shrink-0"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>{idx + 1}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;h3 className="text-xl font-bold text-gray-900"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>{role}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/h3&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;p className="text-gray-600"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                          </span>{idx === 0 ? 'En uygun rol - Kuvvetli yönlerinle tam uyumlu' :<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                           </span>idx === 1 ? 'Çok uygun - İlgi alanlarına çok yakın' :<span class="Apple-converted-space"> </span></span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                           </span>'Uygun - Gelişim için harika fırsat'}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                        </span>&lt;/p&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                    </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>))}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;div className="bg-gradient-to-br from-green-50 to-emerald-50 rounded-2xl p-8"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;h2 className="text-2xl font-bold text-gray-900 mb-4"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span></span><span class="s3">💡</span><span class="s1"> Bir Sonraki Adım</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/h2&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;ul className="space-y-3 text-gray-700 text-lg"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;li className="flex items-start"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;ChevronRight className="w-6 h-6 text-green-600 mr-3 mt-0.5 flex-shrink-0" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;span&gt;101 Kampı'nda mentorünle bu sonuçları konuş&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;li className="flex items-start"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;ChevronRight className="w-6 h-6 text-green-600 mr-3 mt-0.5 flex-shrink-0" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;span&gt;İlk projende &lt;strong&gt;{roles[0]}&lt;/strong&gt; alanını dene&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;li className="flex items-start"&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;ChevronRight className="w-6 h-6 text-green-600 mr-3 mt-0.5 flex-shrink-0" /&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                  </span>&lt;span&gt;Kendini gözlemle ve geliştir!&lt;/span&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">                </span>&lt;/li&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>&lt;/ul&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/div&gt;</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;button</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>onClick={() =&gt; {</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>setStage('welcome');</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>setCurrentQuestion(0);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>setAnswers({});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>setRankingAnswers({});</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">              </span>setScores({ R: 0, I: 0, A: 0, S: 0, E: 0, C: 0 });</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>}}</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>className="w-full bg-gray-200 text-gray-700 text-lg font-semibold py-4 rounded-2xl hover:bg-gray-300 transition-all duration-200"</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">            </span>Testi Yeniden Başlat</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">          </span>&lt;/button&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">        </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">      </span>&lt;/div&gt;</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">    </span>);</span></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>}</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1"><span class="Apple-converted-space">  </span>return null;</span></p>
+<p class="p1"><span class="s1">};</span></p>
+<p class="p2"><span class="s1"></span><br></p>
+<p class="p1"><span class="s1">export default YGAInterestTest;</span></p>
+</body>
+</html>
